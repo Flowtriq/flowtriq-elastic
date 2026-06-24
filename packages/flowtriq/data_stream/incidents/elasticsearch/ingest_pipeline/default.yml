@@ -101,21 +101,6 @@ processors:
       field: flowtriq.node_ip
       target_field: flowtriq.node.ip_address
       ignore_missing: true
-  # Webhook envelope puts node fields under flowtriq.node already -- handle
-  # the sub-object form as well.
-  - rename:
-      field: flowtriq.node.ip_address
-      target_field: flowtriq.node.ip_address
-      ignore_missing: true
-      if: ctx.flowtriq?.node?.ip_address != null
-
-  # ── Hoist event_type ──────────────────────────────────────────────────────
-  - rename:
-      field: flowtriq.event_type
-      target_field: flowtriq.event_type
-      ignore_missing: true
-      override: false
-
   # ── ECS mapping ───────────────────────────────────────────────────────────
   - set:
       field: event.kind
