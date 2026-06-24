@@ -1,0 +1,34 @@
+title: DDoS Incidents
+type: logs
+streams:
+  - input: http_endpoint
+    title: Flowtriq DDoS Incidents
+    description: Receive DDoS incident events from Flowtriq webhook
+    vars:
+      - name: listen_port
+        type: integer
+        title: Listen Port
+        default: 8080
+      - name: secret_header
+        type: text
+        title: Secret Header
+        description: >
+          Name of the header containing the HMAC signature
+          (X-Flowtriq-Signature by default).
+        required: false
+        default: "X-Flowtriq-Signature"
+      - name: secret_value
+        type: password
+        title: HMAC Secret
+        description: >
+          Shared secret used to verify the X-Flowtriq-Signature HMAC.
+          Must match the secret configured in the Flowtriq webhook integration.
+        required: false
+      - name: tags
+        type: text
+        title: Tags
+        multi: true
+        required: false
+        default:
+          - flowtriq
+          - ddos

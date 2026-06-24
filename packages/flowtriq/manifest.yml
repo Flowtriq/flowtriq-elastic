@@ -1,0 +1,20 @@
+format_version: 3.0.0
+name: flowtriq
+title: Flowtriq DDoS Detection
+version: 1.0.0
+description: Collect and analyze DDoS detection events from Flowtriq
+type: integration
+categories:
+  - network
+  - security
+conditions:
+  kibana:
+    version: "^8.0.0"
+icons:
+  - src: /img/flowtriq-logo.svg
+    title: Flowtriq
+    size: 32x32
+    type: image/svg+xml
+owner:
+  github: Flowtriq
+  type: community

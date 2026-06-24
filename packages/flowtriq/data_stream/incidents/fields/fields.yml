@@ -1,0 +1,63 @@
+- name: flowtriq
+  type: group
+  description: Flowtriq DDoS incident fields.
+  fields:
+    - name: incident.id
+      type: keyword
+      description: Unique numeric ID of the incident in the Flowtriq dashboard.
+    - name: incident.uuid
+      type: keyword
+      description: UUID of the incident (if available).
+    - name: incident.attack_family
+      type: keyword
+      description: >
+        High-level attack classification assigned by the detection engine.
+        Examples: udp_flood, syn_flood, dns_amplification, ntp_amplification, icmp_flood.
+    - name: incident.severity
+      type: keyword
+      description: >
+        Severity level assigned to the incident.
+        One of: low, medium, high, critical.
+    - name: incident.confidence
+      type: integer
+      description: Detection confidence score (0-100).
+    - name: incident.peak_pps
+      type: long
+      description: Peak packets per second observed during the attack.
+    - name: incident.peak_bps
+      type: long
+      description: Peak bits per second observed during the attack.
+    - name: incident.source_ip_count
+      type: integer
+      description: Number of distinct source IPs participating in the attack.
+    - name: incident.status
+      type: keyword
+      description: >
+        Current status of the incident.
+        One of: active, resolved, mitigated.
+    - name: incident.started_at
+      type: date
+      description: ISO 8601 timestamp when the attack was first detected.
+    - name: incident.resolved_at
+      type: date
+      description: ISO 8601 timestamp when the attack ended (null if still active).
+    - name: incident.duration_seconds
+      type: integer
+      description: Total attack duration in seconds (populated on attack_end).
+    - name: incident.dashboard_url
+      type: keyword
+      description: Direct link to the incident detail page in the Flowtriq dashboard.
+    - name: node.name
+      type: keyword
+      description: Name of the monitored node that detected the attack.
+    - name: node.ip_address
+      type: ip
+      description: IP address of the monitored node.
+    - name: event_type
+      type: keyword
+      description: >
+        Lifecycle event that triggered this document.
+        One of: attack_start, attack_end.
+    - name: source
+      type: keyword
+      description: Always "flowtriq". Identifies the originating system.
